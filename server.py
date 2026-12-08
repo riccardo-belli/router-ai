@@ -298,7 +298,8 @@ def stato():
 # ---------- server ----------
 
 TIPI = {".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css",
-        ".svg": "image/svg+xml", ".json": "application/json", ".png": "image/png"}
+        ".svg": "image/svg+xml", ".json": "application/json", ".png": "image/png",
+        ".woff2": "font/woff2"}
 
 
 class Gestore(BaseHTTPRequestHandler):

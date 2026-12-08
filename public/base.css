@@ -1,0 +1,52 @@
+:root {
+  color-scheme: dark;
+  --fondo: #0f1110;
+  --superficie: #161917;
+  --superficie-2: #1d211e;
+  --filo: rgba(232, 238, 230, 0.08);
+  --filo-forte: rgba(232, 238, 230, 0.16);
+  --testo: #e9ece6;
+  --testo-2: #a7aea5;
+  --testo-3: #7f877e;
+  --binario: #7fdca6;
+  --binario-scuro: #0f2a1c;
+  --scambio: #f2b863;
+  --errore: #f08a7a;
+  --raggio: 12px;
+  --raggio-piccolo: 8px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  font-family: var(--sans);
+  font-size: 16px;
+  color: var(--testo);
+  background: var(--fondo);
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+::selection { background: var(--binario); color: var(--binario-scuro); }
+:focus-visible { outline: 2px solid var(--binario); outline-offset: 2px; border-radius: 6px; }
+* { scrollbar-width: thin; scrollbar-color: var(--filo-forte) transparent; }
+textarea, input { caret-color: var(--binario); }
+
+.barra {
+  position: sticky; top: 0; z-index: 5;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  height: 56px; padding: 0 24px;
+  background: color-mix(in srgb, var(--fondo) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--filo);
+}
+.marchio { display: inline-flex; align-items: center; gap: 10px; color: var(--testo); text-decoration: none; font-weight: 600; font-size: 16px; letter-spacing: -0.01em; }
+.marchio svg { color: var(--binario); }
+.schede { display: flex; gap: 4px; padding: 4px; background: var(--superficie); border: 1px solid var(--filo); border-radius: 10px; }
+.schede a { padding: 6px 14px; border-radius: 6px; color: var(--testo-2); text-decoration: none; font-size: 14px; transition: color .15s, background-color .15s; }
+.schede a:hover { color: var(--testo); }
+.schede a[aria-current] { background: var(--superficie-2); color: var(--testo); }
+.meta { justify-self: end; font-family: var(--mono); font-size: 12px; color: var(--testo-3); }
+
+kbd {
+  font-family: var(--mono); font-size: 11px; color: var(--testo-2);
+  padding: 1px 5px; margin-right: 2px; border: 1px solid var(--filo-forte); border-bottom-width: 2px; border-radius: 4px;
+}

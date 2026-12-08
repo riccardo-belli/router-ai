@@ -4,18 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quanto spendi di AI · Router AI</title>
-<link rel="stylesheet" href="/stile.css">
+<link rel="preload" href="/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/base.css">
 <link rel="stylesheet" href="/calcolatore.css">
 </head>
 <body>
-<header class="testa">
-  <div class="marchio">Router AI</div>
-  <nav><a href="/">Router</a><a href="/calcolatore.html" aria-current="page">Calcolatore</a></nav>
+<header class="barra">
+  <a class="marchio" href="/">
+    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="4" cy="11" r="2.5" fill="currentColor"/><path d="M6.5 11 C 11 11, 11 4, 18 4 M6.5 11 H18 M6.5 11 C 11 11, 11 18, 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    Router AI
+  </a>
+  <nav class="schede">
+    <a href="/">Chat</a>
+    <a href="/calcolatore.html" aria-current="page">Calcolatore</a>
+  </nav>
+  <span class="meta" id="prezzi-barra"></span>
 </header>
 
 <main class="calc">
   <section>
-    <h1>Un modello solo o il mix: quanto spendi di AI</h1>
+    <h1>Un modello solo o il mix:<br>quanto spendi di AI</h1>
     <p class="sotto" id="fonte-ore"></p>
 
     <div class="campo-grande">
@@ -43,7 +52,7 @@
   </section>
 
   <aside class="risultato">
-    <div class="etichetta">Al mese</div>
+    <div class="al-mese">Al mese</div>
     <div class="riga-costo">
       <span class="chi" id="nome-frontiera"></span>
       <span class="cifra" id="costo-frontiera"></span>

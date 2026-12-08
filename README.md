@@ -6,7 +6,7 @@ Le grandi aziende lo fanno già: AT&T ha messo un router davanti ai suoi modelli
 
 ## Cosa c'è dentro
 
-- **Il router** (`/`). Scrivi una richiesta. Il classificatore decide che lavoro è, il router sceglie il modello dalla tabella e il modello risponde. Con un clic mandi la stessa richiesta al modello di frontiera e vedi le due risposte affiancate, con il costo vero di ciascuna.
+- **La chat** (`/`). Scrivi una richiesta. Il classificatore decide che lavoro è, il router sceglie il modello dalla tabella e il modello risponde. Con un clic mandi la stessa richiesta al modello di frontiera e vedi le due risposte affiancate, con il costo vero di ciascuna.
 - **Il calcolatore** (`/calcolatore.html`). Persone, ore a settimana per compito: quanto spendi al mese con un modello solo e quanto con il mix.
 
 ## Come decide
@@ -93,4 +93,4 @@ Laya sbaglia anche con probabilità alte, fino a 0,98. Per questo il router part
 
 ## Licenza
 
-Apache 2.0. Vedi [LICENSE](LICENSE).
+Apache 2.0. Vedi [LICENSE](LICENSE). I font Geist e Geist Mono in `public/fonts/` sono di Vercel, con licenza SIL Open Font License 1.1.

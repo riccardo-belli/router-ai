@@ -1,0 +1,151 @@
+.chat { max-width: 820px; margin: 0 auto; padding: 48px 24px 200px; }
+
+/* Stato vuoto */
+.vuoto { padding-top: 8vh; }
+.vuoto h1 { font-size: 40px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 600; margin: 0 0 16px; max-width: 18ch; text-wrap: balance; }
+.vuoto p { color: var(--testo-2); font-size: 17px; line-height: 1.5; margin: 0 0 40px; max-width: 52ch; }
+.proposte { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--filo); }
+.proposte button {
+  width: 100%; display: grid; grid-template-columns: 104px 1fr 20px; align-items: baseline; gap: 16px;
+  padding: 14px 4px; background: none; border: 0; border-bottom: 1px solid var(--filo);
+  color: var(--testo-2); font: inherit; font-size: 15px; text-align: left; cursor: pointer;
+  transition: color .15s, background-color .15s;
+}
+.proposte button:hover { color: var(--testo); background: var(--superficie); }
+.proposte .tag { font-family: var(--mono); font-size: 12px; color: var(--testo-3); }
+.proposte button:hover .tag { color: var(--binario); }
+.proposte .testo { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.proposte svg { color: var(--testo-3); align-self: center; }
+
+/* Filo della conversazione */
+.filo { list-style: none; margin: 0; padding: 0; display: grid; gap: 56px; }
+.turno { display: grid; gap: 20px; animation: entra .5s var(--ease) both; }
+@keyframes entra { from { opacity: 0; transform: translateY(8px); } }
+
+.domanda {
+  justify-self: end; max-width: 78%;
+  padding: 12px 16px; background: var(--superficie-2); border-radius: 16px 16px 4px 16px;
+  font-size: 16px; line-height: 1.5; white-space: pre-wrap;
+}
+
+/* Lo smistamento: i binari */
+.smistamento { padding: 4px 0 0; }
+.binari { display: block; width: 100%; height: auto; overflow: visible; }
+.binari .linea { fill: none; stroke: var(--filo-forte); stroke-width: 1.5; stroke-linecap: round; transition: stroke .3s, opacity .3s; }
+.binari .linea.scelta { stroke: var(--binario); stroke-width: 2.5; }
+.binari .linea.deviata { stroke: var(--scambio); stroke-width: 2.5; }
+.binari .linea.disegna { stroke-dasharray: var(--l); stroke-dashoffset: var(--l); animation: disegna .9s var(--ease) .1s forwards; }
+@keyframes disegna { to { stroke-dashoffset: 0; } }
+.binari .origine { fill: var(--testo); }
+.binari .fermata { fill: var(--fondo); stroke: var(--filo-forte); stroke-width: 1.5; }
+.binari .fermata.scelta { fill: var(--binario); stroke: var(--binario); }
+.binari .fermata.deviata { fill: var(--scambio); stroke: var(--scambio); }
+.binari text { font-family: var(--sans); font-size: 13px; fill: var(--testo-3); }
+.binari text.pct { font-family: var(--mono); font-size: 12px; }
+.binari text.modello { fill: var(--testo-2); }
+.binari .riga.scelta text { fill: var(--testo); }
+.binari .riga.scelta text.pct { fill: var(--binario); }
+.binari .riga.spenta text { opacity: .6; }
+.binari .deviazione text { fill: var(--scambio); }
+.binari.attesa .linea { animation: respira 1.4s ease-in-out infinite alternate; }
+@keyframes respira { from { opacity: .35; } to { opacity: 1; } }
+
+.decisione { margin: 12px 0 0; font-size: 14px; color: var(--testo-2); }
+.decisione b { color: var(--testo); font-weight: 500; }
+.decisione .dp { color: var(--scambio); }
+.decisione .ms { font-family: var(--mono); font-size: 12px; color: var(--testo-3); margin-left: 8px; }
+
+/* Risposte */
+.risposte { display: grid; gap: 16px; }
+.risposta { border: 1px solid var(--filo); border-radius: var(--raggio); background: var(--superficie); overflow: hidden; }
+.risposta header { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--filo); }
+.risposta .stazione { width: 8px; height: 8px; border-radius: 50%; background: var(--binario); flex: none; }
+.risposta.frontiera .stazione { background: var(--testo); }
+.risposta.deviata .stazione { background: var(--scambio); }
+.risposta .chi { font-weight: 500; font-size: 15px; }
+.risposta .quanto { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--testo-3); white-space: nowrap; }
+.corpo { padding: 16px 20px 20px; font-size: 15.5px; line-height: 1.65; color: var(--testo); max-height: 480px; overflow: auto; }
+.corpo > :first-child { margin-top: 0; }
+.corpo > :last-child { margin-bottom: 0; }
+.corpo p { margin: 0 0 12px; }
+.corpo h3 { font-size: 15.5px; font-weight: 600; margin: 20px 0 8px; }
+.corpo ul, .corpo ol { margin: 0 0 12px; padding-left: 22px; }
+.corpo li { margin: 4px 0; }
+.corpo strong { font-weight: 600; }
+.corpo code { font-family: var(--mono); font-size: .88em; background: var(--superficie-2); padding: 1px 5px; border-radius: 4px; }
+.corpo pre { background: var(--fondo); border: 1px solid var(--filo); border-radius: var(--raggio-piccolo); padding: 12px 14px; overflow: auto; margin: 0 0 12px; }
+.corpo pre code { background: none; padding: 0; font-size: 13px; line-height: 1.55; }
+.corpo hr { border: 0; border-top: 1px solid var(--filo); margin: 16px 0; }
+.corpo table { border-collapse: collapse; margin: 0 0 12px; font-size: 14px; width: 100%; }
+.corpo th, .corpo td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--filo); }
+.corpo th { color: var(--testo-2); font-weight: 500; }
+.corpo td { font-variant-numeric: tabular-nums; }
+.attesa { color: var(--testo-3); animation: respira 1.2s ease-in-out infinite alternate; }
+.errore { color: var(--errore); font-size: 14px; }
+
+.azioni { display: flex; gap: 8px; }
+.secondario {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 14px; font: inherit; font-size: 14px; color: var(--testo);
+  background: transparent; border: 1px solid var(--filo-forte); border-radius: var(--raggio-piccolo);
+  cursor: pointer; transition: background-color .15s, border-color .15s;
+}
+.secondario:hover { background: var(--superficie-2); border-color: var(--testo-3); }
+.secondario:disabled { opacity: .5; cursor: default; }
+
+/* Lo scontrino del confronto */
+.scontrino {
+  display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px;
+  padding: 20px 24px; border-radius: var(--raggio);
+  background: var(--binario-scuro); border: 1px solid color-mix(in srgb, var(--binario) 22%, transparent);
+  animation: entra .5s var(--ease) both;
+}
+.scontrino .righe { display: grid; gap: 6px; font-family: var(--mono); font-size: 14px; }
+.scontrino .righe div { display: flex; justify-content: space-between; gap: 24px; color: var(--testo-2); }
+.scontrino .righe .noi { color: var(--binario); }
+.scontrino .volte { text-align: right; }
+.scontrino .numero { font-size: 56px; line-height: 1; font-weight: 600; letter-spacing: -0.04em; color: var(--binario); font-variant-numeric: tabular-nums; }
+.scontrino .didascalia { font-size: 13px; color: var(--testo-2); margin-top: 6px; }
+.scontrino.pari .numero { color: var(--testo); }
+
+/* Compositore */
+.compositore {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+  padding: 16px 24px 20px;
+  background: linear-gradient(to top, var(--fondo) 70%, transparent);
+}
+.campo {
+  max-width: 820px; margin: 0 auto; display: flex; align-items: flex-end; gap: 8px;
+  padding: 8px 8px 8px 18px; background: var(--superficie); border: 1px solid var(--filo-forte); border-radius: 16px;
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, .6);
+  transition: border-color .15s;
+}
+.campo:focus-within { border-color: color-mix(in srgb, var(--binario) 45%, transparent); }
+.campo textarea {
+  flex: 1; resize: none; border: 0; outline: 0; background: none; color: var(--testo);
+  font: inherit; font-size: 16px; line-height: 1.5; padding: 8px 0; max-height: 200px;
+}
+.campo textarea::placeholder { color: var(--testo-3); }
+.invia {
+  width: 40px; height: 40px; flex: none; display: grid; place-items: center;
+  border: 0; border-radius: 10px; background: var(--binario); color: var(--binario-scuro); cursor: pointer;
+  transition: transform .15s var(--ease), opacity .15s;
+}
+.invia:active { transform: scale(.94); }
+.invia:disabled { opacity: .35; cursor: default; }
+.sotto-campo { max-width: 820px; margin: 8px auto 0; display: flex; justify-content: space-between; font-size: 12px; color: var(--testo-3); padding: 0 4px; }
+.sotto-campo #classificatore { font-family: var(--mono); }
+
+@media (max-width: 700px) {
+  .chat { padding: 24px 16px 200px; }
+  .vuoto h1 { font-size: 30px; }
+  .proposte button { grid-template-columns: 80px 1fr 16px; }
+  .domanda { max-width: 92%; }
+  .scontrino { grid-template-columns: 1fr; }
+  .scontrino .volte { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .turno, .scontrino { animation: none; }
+  .binari .linea.disegna { animation: none; stroke-dashoffset: 0; }
+  .binari.attesa .linea, .attesa { animation: none; }
+}

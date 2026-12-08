@@ -4,55 +4,68 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Router AI</title>
-<link rel="stylesheet" href="/stile.css">
+<link rel="preload" href="/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="/chat.css">
 </head>
 <body>
-<header class="testa">
-  <div class="marchio">Router AI</div>
-  <nav><a href="/" aria-current="page">Router</a><a href="/calcolatore.html">Calcolatore</a></nav>
+<header class="barra">
+  <a class="marchio" href="/">
+    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="4" cy="11" r="2.5" fill="currentColor"/><path d="M6.5 11 C 11 11, 11 4, 18 4 M6.5 11 H18 M6.5 11 C 11 11, 11 18, 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    Router AI
+  </a>
+  <nav class="schede">
+    <a href="/" aria-current="page">Chat</a>
+    <a href="/calcolatore.html">Calcolatore</a>
+  </nav>
+  <span class="meta" id="prezzi"></span>
 </header>
 
-<main class="router">
-  <section class="colonna">
-    <label for="testo" class="etichetta">La richiesta</label>
-    <textarea id="testo" rows="7" placeholder="Es. Rispondi al cliente che chiede quando arriva l'ordine 4521"></textarea>
-    <div class="esempi" id="esempi"></div>
-    <div class="azioni">
-      <button id="vai" class="primario">Smista</button>
-      <span class="nota" id="classificatore"></span>
-    </div>
+<main class="chat" id="chat">
+  <section class="vuoto" id="vuoto">
+    <h1>Scrivi un lavoro. Il router sceglie il modello che basta</h1>
+    <p>Sei compiti, sei modelli. Per ogni risposta vedi quale modello l'ha scritta e quanto è costata.</p>
+    <ul class="proposte" id="proposte"></ul>
   </section>
-
-  <section class="colonna" id="decisione" hidden>
-    <div class="etichetta">Che lavoro è</div>
-    <ol class="compiti" id="compiti"></ol>
-    <div class="dp" id="dp"></div>
-
-    <div class="scelta" id="scelta">
-      <div class="etichetta">Modello scelto</div>
-      <div class="modello" id="modello"></div>
-      <div class="motivo" id="motivo"></div>
-      <div class="listino" id="listino"></div>
-    </div>
-  </section>
+  <ol class="filo" id="filo"></ol>
 </main>
 
-<section class="esito" id="esito" hidden>
-  <div class="affiancate" id="affiancate">
-    <article class="lato" id="lato-scelto">
-      <header><span class="chi" id="chi-scelto"></span><span class="quanto" id="quanto-scelto"></span></header>
-      <div class="risposta" id="risposta-scelto"></div>
-    </article>
-    <article class="lato" id="lato-confronto" hidden>
-      <header><span class="chi" id="chi-confronto"></span><span class="quanto" id="quanto-confronto"></span></header>
-      <div class="risposta" id="risposta-confronto"></div>
-    </article>
+<form class="compositore" id="compositore">
+  <div class="campo">
+    <textarea id="testo" rows="1" placeholder="Scrivi una richiesta di lavoro" aria-label="Richiesta"></textarea>
+    <button type="submit" class="invia" id="invia" aria-label="Invia">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 14V4M4.5 8.5 9 4l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
   </div>
-  <div class="verdetto" id="verdetto"></div>
-  <button id="confronta" class="secondario" hidden></button>
-</section>
+  <div class="sotto-campo">
+    <span id="classificatore"></span>
+    <span><kbd>⌘</kbd><kbd>↵</kbd> per inviare</span>
+  </div>
+</form>
 
-<footer class="piede" id="piede"></footer>
-<script src="/router.js"></script>
+<template id="t-turno">
+  <li class="turno">
+    <div class="domanda"></div>
+    <div class="smistamento">
+      <svg class="binari" role="img"></svg>
+      <p class="decisione"></p>
+    </div>
+    <div class="risposte"></div>
+  </li>
+</template>
+
+<template id="t-risposta">
+  <article class="risposta">
+    <header>
+      <span class="stazione"></span>
+      <span class="chi"></span>
+      <span class="quanto"></span>
+    </header>
+    <div class="corpo"><p class="attesa">Scrive…</p></div>
+  </article>
+</template>
+
+<script src="/chat.js"></script>
 </body>
 </html>

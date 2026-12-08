@@ -85,6 +85,7 @@ async function avvio() {
   $("fonte-ore").textContent = fonte;
   $("nome-frontiera").textContent = "Tutto su " + nome(S.confronto);
   $("prezzi-letti").textContent = `Prezzi in dollari letti da OpenRouter il ${S.prezzi_letti}. Mese = 4,33 settimane.`;
+  $("prezzi-barra").textContent = `prezzi OpenRouter · ${S.prezzi_letti}`;
 
   const tb = $("righe");
   for (const [k, c] of Object.entries(S.compiti)) {
