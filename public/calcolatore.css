@@ -1,0 +1,38 @@
+.calc { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr); gap: 56px; align-items: start; }
+h1 { font-size: 30px; line-height: 1.2; letter-spacing: -0.015em; font-weight: 600; margin: 0 0 12px; max-width: 24ch; }
+.sotto { font-size: 14px; color: var(--grigio); line-height: 1.5; margin: 0; }
+
+.campo-grande { display: flex; align-items: center; gap: 16px; margin: 32px 0 20px; font-size: 17px; }
+input[type=number] {
+  font: inherit; font-size: 17px; width: 96px; padding: 8px 10px; text-align: right;
+  border: 1px solid var(--linea); border-radius: 8px; background: #fff; color: var(--inchiostro);
+  font-variant-numeric: tabular-nums;
+}
+input[type=number]:focus { outline: 2px solid var(--accento); outline-offset: -1px; border-color: transparent; }
+
+.tabella { width: 100%; border-collapse: collapse; font-size: 16px; }
+.tabella th { text-align: left; font-weight: 400; font-size: 13px; color: var(--grigio); padding: 0 0 10px; border-bottom: 1px solid var(--linea); }
+.tabella td { padding: 10px 0; border-bottom: 1px solid var(--linea); vertical-align: middle; }
+.tabella td:nth-child(2) { width: 220px; }
+.tabella .desc { display: block; font-size: 13px; color: var(--grigio); margin-top: 2px; }
+.tabella .mod { font-size: 14px; color: var(--grigio); }
+.tabella .mod.frontiera { color: var(--inchiostro); font-weight: 600; }
+
+.ipotesi { margin-top: 24px; font-size: 15px; }
+.ipotesi summary { cursor: pointer; color: var(--grigio); }
+.griglia-ipotesi { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; margin: 16px 0; }
+.griglia-ipotesi label { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; }
+
+.risultato { position: sticky; top: 24px; background: #fff; border: 1px solid var(--linea); border-radius: var(--raggio); padding: 28px; }
+.riga-costo { display: flex; justify-content: space-between; align-items: baseline; margin-top: 16px; }
+.riga-costo .chi { font-size: 15px; }
+.cifra { font-size: 30px; font-weight: 600; letter-spacing: -0.015em; font-variant-numeric: tabular-nums; }
+.cifra.accento { color: var(--accento); }
+.barra-grande { height: 12px; background: var(--barra-vuota); border-radius: 6px; margin-top: 8px; overflow: hidden; }
+.barra-grande span { display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(0); background: var(--grigio); border-radius: 6px; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.barra-grande span.accento { background: var(--accento); }
+.risparmio { font-size: 20px; line-height: 1.4; margin: 24px 0 16px; }
+.risparmio b { color: var(--accento); }
+
+@media (max-width: 900px) { .calc { grid-template-columns: 1fr; } .risultato { position: static; } }
+@media (prefers-reduced-motion: reduce) { .barra-grande span { transition: none; } }

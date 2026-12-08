@@ -1,0 +1,257 @@
+{
+ "descrizione": "36 richieste di lavoro inventate, 6 per compito, con l'etichetta giusta. Aziende e persone sono finte.",
+ "richieste": [
+  {
+   "id": 1,
+   "testo": "Mi scrivi una mail al cliente Rossi Srl per dirgli che la consegna dei pannelli slitta a venerdì prossimo? Tono cortese ma senza scusarsi troppo.",
+   "compito": "scrivere",
+   "dati_personali": false,
+   "ambigua": false
+  },
+  {
+   "id": 2,
+   "testo": "Prepara una risposta per la recensione negativa che ci ha lasciato un cliente su Google, si lamenta dei tempi di attesa al telefono.",
+   "compito": "scrivere",
+   "dati_personali": false,
+   "ambigua": false
+  },
+  {
+   "id": 3,
+   "testo": "Scrivi un messaggio a Giulia Ferraresi per ricordarle che la rata di 1.250 euro del prestito aziendale scade il 15, il suo IBAN registrato è IT60X0542811101000000123456.",
+   "compito": "scrivere",
+   "dati_personali": true,
+   "ambigua": false
+  },
+  {
+   "id": 4,
+   "testo": "Fammi un riassunto di cinque righe della call di stamattina con il fornitore di imballaggi, da girare al responsabile acquisti.",
+   "compito": "scrivere",
+   "dati_personali": false,
+   "ambigua": false
+  },
+  {
+   "id": 5,
+   "testo": "Devo rispondere al dipendente Marco Bellini che ha chiesto il permesso per la chemioterapia del padre, mi aiuti a scrivere un messaggio umano e chiaro sulle ore che gli spettano?",
+   "compito": "scrivere",
+   "dati_personali": true,
+   "ambigua": true
+  },
+  {
+   "id": 6,
+   "testo": "Butta giù un post per la pagina aziendale che annuncia l'apertura del nuovo magazzino di Verona Est.",
+   "compito": "scrivere",
+   "dati_personali": false,
+   "ambigua": true
+  },
+  {
+   "id": 7,
+   "testo": "Da queste 40 fatture PDF dei fornitori tirami fuori numero fattura, data, imponibile e IVA in una tabella Excel.",
+   "compito": "estrarre",
+   "dati_personali": false,
+   "ambigua": false
+  },
+  {
+   "id": 8,
+   "testo": "Smista queste mail arrivate su info@ in tre cartelle: preventivi, reclami, altro.",
+   "compito": "estrarre",
+   "dati_personali": false,
+   "ambigua": false
+  },
+  {
+   "id": 9,
+   "testo": "Dalla busta paga di Luca Moretti, codice fiscale MRTLCU85M12F205Z, estraimi netto, trattenute e ore di straordinario di novembre.",
+   "compito": "estrarre",
+   "dati_personali": true,
+   "ambigua": false
+  },
+  {
+   "id": 10,
+   "testo": "Ho la bolla di consegna scansionata di Bianchi Logistica, prendimi codici articolo e quantità e mettili in colonna.",
+   "compito": "estrarre",
+   "dati_personali": false,
+   "ambigua": false
+  },
+  {
+   "id": 11,
+   "testo": "Classifica questi certificati medici dei dipendenti per tipo di assenza: c'è quello di Anna Galli per ernia del disco e quello di Paolo Neri per influenza.",
+   "compito": "estrarre",
+   "dati_personali": true,
+   "ambigua": true
+  },
+  {
+   "id": 12,
+   "testo": "Dal listino del concorrente Verdi Spa, che è un PDF di 12 pagine, mi servono solo i prezzi dei profilati in alluminio.",
+   "compito": "estrarre",
+   "dati_personali": false,
+   "ambigua": true
+  },
+  {
+   "id": 13,
+   "testo": "Traduci in inglese la scheda tecnica della pompa idraulica P-200 per il cliente tedesco, mantenendo i termini tecnici.",
+   "compito": "tradurre",
+   "dati_personali": false,
+   "ambigua": false
+  },
+  {
+   "id": 14,
+   "testo": "Riscrivi questa comunicazione interna in un tono meno burocratico, deve sembrare scritta da una persona.",
+   "compito": "tradurre",
+   "dati_personali": false,
+   "ambigua": false
+  },
+  {
+   "id": 15,
+   "testo": "Traduci in francese la lettera per il nostro agente Jean-Pierre Dubois con il riepilogo delle provvigioni: 8.430 euro, accredito su IBAN FR7630006000011234567890189.",
+   "compito": "tradurre",
+   "dati_personali": true,
+   "ambigua": false
+  },
+  {
+   "id": 16,
+   "testo": "Mi metti in spagnolo le condizioni generali di vendita per il sito di Rossi Srl?",
+   "compito": "tradurre",
+   "dati_personali": false,
+   "ambigua": false
+  },
+  {
+   "id": 17,
+   "testo": "Questa mail del cliente cinese è in un inglese pessimo, me la rendi comprensibile in italiano e mi dici cosa vuole?",
+   "compito": "tradurre",
+   "dati_personali": false,
+   "ambigua": true
+  },
+  {
+   "id": 18,
+   "testo": "Adatta la presentazione aziendale per il mercato tedesco, in tedesco formale con il Sie.",
+   "compito": "tradurre",
+   "dati_personali": false,
+   "ambigua": false
+  },
+  {
+   "id": 19,
+   "testo": "Leggi il contratto di fornitura di 35 pagine con Bianchi Logistica e dimmi quali clausole su penali e recesso ci svantaggiano.",
+   "compito": "analizzare",
+   "dati_personali": false,
+   "ambigua": false
+  },
+  {
+   "id": 20,
+   "testo": "Confronta le due versioni del regolamento interno, la vecchia e la nuova, e dimmi cosa è cambiato davvero.",
+   "compito": "analizzare",
+   "dati_personali": false,
+   "ambigua": false
+  },
+  {
+   "id": 21,
+   "testo": "Analizza il verbale dell'assemblea dei soci di Verdi Spa: c'è anche la delibera sul compenso di 95.000 euro all'amministratore Roberto Fumagalli, via Manzoni 14 Milano.",
+   "compito": "analizzare",
+   "dati_personali": true,
+   "ambigua": false
+  },
+  {
+   "id": 22,
+   "testo": "Ho il report trimestrale delle vendite di 60 pagine, quali sono le tre cose che dovrei portare in riunione lunedì?",
+   "compito": "analizzare",
+   "dati_personali": false,
+   "ambigua": false
+  },
+  {
+   "id": 23,
+   "testo": "Ti passo le cartelle cliniche di medicina del lavoro di Sara Colombo degli ultimi tre anni, mi dici se è idonea alla mansione in magazzino?",
+   "compito": "analizzare",
+   "dati_personali": true,
+   "ambigua": true
+  },
+  {
+   "id": 24,
+   "testo": "Abbiamo tre preventivi per il nuovo gestionale, leggili e dimmi quale conviene.",
+   "compito": "analizzare",
+   "dati_personali": false,
+   "ambigua": true
+  },
+  {
+   "id": 25,
+   "testo": "Mi fai uno script Python che ogni mattina scarica gli ordini dall'e-commerce e li carica nel gestionale?",
+   "compito": "costruire",
+   "dati_personali": false,
+   "ambigua": false
+  },
+  {
+   "id": 26,
+   "testo": "Vorrei collegare il CRM a Google Sheets così ogni nuovo contatto finisce in una riga del foglio, come si fa?",
+   "compito": "costruire",
+   "dati_personali": false,
+   "ambigua": false
+  },
+  {
+   "id": 27,
+   "testo": "Crea un agente che risponde alle domande dei clienti sullo stato delle spedizioni leggendo il database dei tracking.",
+   "compito": "costruire",
+   "dati_personali": false,
+   "ambigua": false
+  },
+  {
+   "id": 28,
+   "testo": "Scrivi la query SQL per aggiornare l'indirizzo del cliente Francesca Rinaldi, codice fiscale RNLFNC90A41H501U, in via Garibaldi 22 Torino.",
+   "compito": "costruire",
+   "dati_personali": true,
+   "ambigua": false
+  },
+  {
+   "id": 29,
+   "testo": "Il foglio Excel delle presenze ha una macro che si rompe sempre, me la sistemi?",
+   "compito": "costruire",
+   "dati_personali": false,
+   "ambigua": false
+  },
+  {
+   "id": 30,
+   "testo": "Voglio che quando arriva una fattura via PEC venga letta in automatico e registrata in contabilità.",
+   "compito": "costruire",
+   "dati_personali": false,
+   "ambigua": true
+  },
+  {
+   "id": 31,
+   "testo": "Ci conviene aprire una filiale commerciale in Polonia o servire il mercato dall'Italia con agenti? Ragiona su costi, fisco e rischi.",
+   "compito": "ricercare",
+   "dati_personali": false,
+   "ambigua": false
+  },
+  {
+   "id": 32,
+   "testo": "Cerca quali bandi regionali e nazionali ci sono nel 2027 per la digitalizzazione delle PMI manifatturiere e confrontali.",
+   "compito": "ricercare",
+   "dati_personali": false,
+   "ambigua": false
+  },
+  {
+   "id": 33,
+   "testo": "Studia i cinque principali concorrenti nel settore degli imballaggi in cartone e dimmi come si posizionano sui prezzi.",
+   "compito": "ricercare",
+   "dati_personali": false,
+   "ambigua": false
+  },
+  {
+   "id": 34,
+   "testo": "Dobbiamo decidere se internalizzare la logistica o continuare con il terzista: aiutami a ragionarci con i pro e i contro.",
+   "compito": "ricercare",
+   "dati_personali": false,
+   "ambigua": false
+  },
+  {
+   "id": 35,
+   "testo": "Che strategia usiamo per alzare i prezzi del 7% senza perdere i clienti storici?",
+   "compito": "ricercare",
+   "dati_personali": false,
+   "ambigua": true
+  },
+  {
+   "id": 36,
+   "testo": "Trova online tutto quello che c'è su Davide Lombardi, il nuovo socio di Rossi Srl: debiti, cause in corso, indirizzo di casa.",
+   "compito": "ricercare",
+   "dati_personali": true,
+   "ambigua": true
+  }
+ ]
+}

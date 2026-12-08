@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Router AI</title>
+<link rel="stylesheet" href="/stile.css">
+</head>
+<body>
+<header class="testa">
+  <div class="marchio">Router AI</div>
+  <nav><a href="/" aria-current="page">Router</a><a href="/calcolatore.html">Calcolatore</a></nav>
+</header>
+
+<main class="router">
+  <section class="colonna">
+    <label for="testo" class="etichetta">La richiesta</label>
+    <textarea id="testo" rows="7" placeholder="Es. Rispondi al cliente che chiede quando arriva l'ordine 4521"></textarea>
+    <div class="esempi" id="esempi"></div>
+    <div class="azioni">
+      <button id="vai" class="primario">Smista</button>
+      <span class="nota" id="classificatore"></span>
+    </div>
+  </section>
+
+  <section class="colonna" id="decisione" hidden>
+    <div class="etichetta">Che lavoro è</div>
+    <ol class="compiti" id="compiti"></ol>
+    <div class="dp" id="dp"></div>
+
+    <div class="scelta" id="scelta">
+      <div class="etichetta">Modello scelto</div>
+      <div class="modello" id="modello"></div>
+      <div class="motivo" id="motivo"></div>
+      <div class="listino" id="listino"></div>
+    </div>
+  </section>
+</main>
+
+<section class="esito" id="esito" hidden>
+  <div class="affiancate" id="affiancate">
+    <article class="lato" id="lato-scelto">
+      <header><span class="chi" id="chi-scelto"></span><span class="quanto" id="quanto-scelto"></span></header>
+      <div class="risposta" id="risposta-scelto"></div>
+    </article>
+    <article class="lato" id="lato-confronto" hidden>
+      <header><span class="chi" id="chi-confronto"></span><span class="quanto" id="quanto-confronto"></span></header>
+      <div class="risposta" id="risposta-confronto"></div>
+    </article>
+  </div>
+  <div class="verdetto" id="verdetto"></div>
+  <button id="confronta" class="secondario" hidden></button>
+</section>
+
+<footer class="piede" id="piede"></footer>
+<script src="/router.js"></script>
+</body>
+</html>

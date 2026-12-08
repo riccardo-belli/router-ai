@@ -1,0 +1,12 @@
+{
+  "ore": {
+    "scrivere": 1.6,
+    "estrarre": 2.2,
+    "analizzare": 0.8,
+    "ricercare": 0.4,
+    "costruire": 0.5,
+    "tradurre": 0.5
+  },
+  "fonte": "Ore di partenza: media dichiarata per persona negli assessment pre-formazione di 27 aziende italiane (maggio-dicembre 2026), aggregata da Martes AI. Costruire e tradurre hanno un campione troppo piccolo: 0,5 è un valore di esempio. Cambia tutto con i numeri della tua azienda",
+  "nota": "Ore dichiarate in fasce, non misurate. Ogni persona indica al massimo tre attività ripetitive, quindi sono un minimo."
+}

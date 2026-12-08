@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quanto spendi di AI · Router AI</title>
+<link rel="stylesheet" href="/stile.css">
+<link rel="stylesheet" href="/calcolatore.css">
+</head>
+<body>
+<header class="testa">
+  <div class="marchio">Router AI</div>
+  <nav><a href="/">Router</a><a href="/calcolatore.html" aria-current="page">Calcolatore</a></nav>
+</header>
+
+<main class="calc">
+  <section>
+    <h1>Un modello solo o il mix: quanto spendi di AI</h1>
+    <p class="sotto" id="fonte-ore"></p>
+
+    <div class="campo-grande">
+      <label for="persone">Persone che usano l'AI</label>
+      <input id="persone" type="number" min="1" value="50">
+    </div>
+
+    <table class="tabella">
+      <thead>
+        <tr><th>Compito</th><th>Ore a settimana per persona</th><th>Modello nel mix</th></tr>
+      </thead>
+      <tbody id="righe"></tbody>
+    </table>
+
+    <details class="ipotesi">
+      <summary>Ipotesi sui token</summary>
+      <div class="griglia-ipotesi">
+        <label>Richieste all'AI per ora di lavoro <input id="richieste" type="number" min="0" step="0.5" value="4"></label>
+        <label>Token in ingresso per richiesta <input id="tin" type="number" min="0" step="100" value="1500"></label>
+        <label>Token in uscita per richiesta <input id="tout" type="number" min="0" step="50" value="500"></label>
+        <label>Moltiplicatore per «Analizzare» (documenti lunghi) <input id="lungo" type="number" min="1" step="1" value="8"></label>
+      </div>
+      <p class="sotto">I due scenari usano gli stessi token. Il modello di frontiera di solito ragiona di più e usa più token: la differenza vera è più grande di questa.</p>
+    </details>
+  </section>
+
+  <aside class="risultato">
+    <div class="etichetta">Al mese</div>
+    <div class="riga-costo">
+      <span class="chi" id="nome-frontiera"></span>
+      <span class="cifra" id="costo-frontiera"></span>
+    </div>
+    <div class="barra-grande"><span id="barra-frontiera"></span></div>
+    <div class="riga-costo">
+      <span class="chi">Mix open + frontiera</span>
+      <span class="cifra accento" id="costo-mix"></span>
+    </div>
+    <div class="barra-grande"><span id="barra-mix" class="accento"></span></div>
+    <p class="risparmio" id="risparmio"></p>
+    <p class="sotto" id="prezzi-letti"></p>
+  </aside>
+</main>
+<script src="/calcolatore.js"></script>
+</body>
+</html>

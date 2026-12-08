@@ -1,0 +1,55 @@
+{
+  "_nota": "La tabella del router. Ogni compito ha un modello e dice se il modello deve ragionare prima di rispondere. I prezzi non stanno qui: il server li legge da OpenRouter all'avvio.",
+  "compiti": {
+    "scrivere": {
+      "etichetta": "Scrivere",
+      "descrizione": "mail, risposte ai clienti, messaggi, riassunti brevi",
+      "modello": "deepseek/deepseek-v4.1-flash",
+      "ragionamento": false
+    },
+    "estrarre": {
+      "etichetta": "Estrarre",
+      "descrizione": "prendere dati da documenti, fatture, tabelle, classificare o smistare",
+      "modello": "qwen/qwen4-35b-a3b",
+      "ragionamento": false
+    },
+    "tradurre": {
+      "etichetta": "Tradurre",
+      "descrizione": "traduzioni e riscritture di testi in un'altra lingua o tono",
+      "modello": "z-ai/glm-5.3",
+      "ragionamento": false
+    },
+    "analizzare": {
+      "etichetta": "Analizzare",
+      "descrizione": "leggere documenti lunghi, contratti, verbali, report, confronti fra documenti",
+      "modello": "moonshotai/kimi-k3.1-pro",
+      "ragionamento": true
+    },
+    "costruire": {
+      "etichetta": "Costruire",
+      "descrizione": "scrivere codice, automazioni, agenti, collegare sistemi e gestionali",
+      "modello": "anthropic/claude-opus-5.5",
+      "ragionamento": true
+    },
+    "ricercare": {
+      "etichetta": "Ricercare",
+      "descrizione": "ricerca su molte fonti, strategia, decisioni difficili con ragionamento lungo",
+      "modello": "anthropic/claude-opus-5.5",
+      "ragionamento": true
+    }
+  },
+  "dati_personali": {
+    "domanda": "La richiesta contiene dati personali di persone reali (nomi con dati sanitari o economici, codici fiscali, IBAN, indirizzi)?",
+    "soglia": 0.5,
+    "modello_europeo": "mistralai/mistral-large-4-0",
+    "_nota": "Se la richiesta ha dati personali e il compito non chiede un modello di frontiera, va al modello europeo.",
+    "ragionamento": false
+  },
+  "confronto": "anthropic/claude-opus-5.5",
+  "classificatore": {
+    "_nota": "laya = locale con Laya (pip install laya). llm = un modello open via OpenRouter che sceglie fra i compiti.",
+    "tipo": "llm",
+    "laya_modello": "convaiinnovations/laya-multilingual",
+    "llm_modello": "qwen/qwen4-35b-a3b"
+  }
+}
