@@ -41,15 +41,19 @@
   "dati_personali": {
     "domanda": "La richiesta contiene dati personali di persone reali (nomi con dati sanitari o economici, codici fiscali, IBAN, indirizzi)?",
     "soglia": 0.5,
-    "modello_europeo": "mistralai/mistral-large-4-0",
+    "modello_europeo": "mistralai/mistral-large-2512",
     "_nota": "Se la richiesta ha dati personali e il compito non chiede un modello di frontiera, va al modello europeo.",
     "ragionamento": false
   },
   "confronto": "anthropic/claude-opus-5.5",
   "classificatore": {
-    "_nota": "laya = locale con Laya (pip install laya). llm = un modello open via OpenRouter che sceglie fra i compiti.",
-    "tipo": "llm",
+    "_nota": "llm = un modello open via OpenRouter che sceglie fra i compiti. simplejev = Simple Jev di Featherless (Apache 2.0): demo pubblica o server tuo, stesso formato di Jev. laya = locale con Laya (pip install laya==0.5.13), pesi fissati a una revisione con il loro sha256.",
+    "tipo": "simplejev",
     "laya_modello": "convaiinnovations/laya-multilingual",
-    "llm_modello": "qwen/qwen4-35b-a3b"
+    "llm_modello": "qwen/qwen4-35b-a3b",
+    "laya_revisione": "d271d5625fc09acfb6e28398584275fdbec9134f",
+    "laya_sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+    "simplejev_url": "https://simple-jev-demo-api.featherless.ai/v1/classifier",
+    "simplejev_modello": "featherless-ai/gemma-4-26B-A4B-classifier"
   }
 }

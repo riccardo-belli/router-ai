@@ -1,15 +1,17 @@
 """Misura il classificatore sulle 36 richieste di prova.
 
 Avvia prima il server (python3 server.py), poi:  python3 prova/valuta.py
+Se il server gira su un'altra porta:  PORT=8771 python3 prova/valuta.py
 Ogni richiesta chiede solo la decisione al router: nessun modello risponde, quindi la prova costa pochi centesimi.
 """
 import json
+import os
 import pathlib
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 RICHIESTE = json.loads((pathlib.Path(__file__).parent / "richieste.json").read_text())["richieste"]
-SERVER = "http://127.0.0.1:8770/api/instrada"
+SERVER = f"http://127.0.0.1:{os.environ.get('PORT', '8770')}/api/instrada"
 
 
 def chiedi(r):
@@ -19,7 +21,7 @@ def chiedi(r):
 
 
 giusti, dp_trovati, dp_mancati, dp_falsi, tempi, sbagliati = 0, 0, 0, 0, [], []
-with ThreadPoolExecutor(6) as ex:
+with ThreadPoolExecutor(int(os.environ.get("PARALLELE", "6"))) as ex:
     for r, o in ex.map(chiedi, RICHIESTE):
         tempi.append(o["ms"])
         if o["compito"] == r["compito"]:

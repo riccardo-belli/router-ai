@@ -29,13 +29,16 @@ const SETTIMANE_AL_MESE = 52 / 12;
 let S = null;
 let ORE = { ...ORE_ESEMPIO };
 
-const nome = (id) => (S.prezzi[id]?.nome || id).replace(/^[^:]+:\s*/, "");
+const nome = (id) => (S.prezzi[id]?.nome || id).replace(/^[^:]+:\s*/, "").replace(/\s\d{4}$/, "");
 const euro = (x) => "$" + (x >= 10 ? Math.round(x).toLocaleString("it-IT") : x.toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
 
 function costoRichieste(modello, n, tin, tout) {
   const p = S.prezzi[modello];
   return p ? n * (tin * p.ingresso + tout * p.uscita) / 1e6 : 0;
 }
+
+// «l'83%», «l'11%», «il 70%»: si legge come si pronuncia il numero.
+const articolo = (n) => (n === 1 || n === 8 || n === 11 || (n >= 80 && n <= 89)) ? "l'" : "il ";
 
 function calcola() {
   const persone = +$("persone").value || 0;
@@ -58,7 +61,7 @@ function calcola() {
   $("barra-mix").style.transform = `scaleX(${mix / max})`;
   const quota = frontiera ? 1 - mix / frontiera : 0;
   $("risparmio").innerHTML = frontiera
-    ? `Con il mix risparmi <b>${euro(frontiera - mix)}</b> al mese, il <b>${Math.round(quota * 100)}%</b>. Il lavoro di frontiera resta sul modello di frontiera.`
+    ? `Con il mix risparmi <b>${euro(frontiera - mix)}</b> al mese, ${articolo(Math.round(quota * 100))}<b>${Math.round(quota * 100)}%</b>. Il lavoro di frontiera resta sul modello di frontiera.`
     : "";
 }
 

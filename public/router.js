@@ -3,14 +3,15 @@ let STATO = null;
 
 const ESEMPI = [
   "Rispondi al cliente Rossi Srl che chiede quando arriva l'ordine 4521: è partito ieri con BRT.",
-  "Da queste 40 fatture PDF prendi numero, data, fornitore e totale e mettili in una tabella.",
-  "Confronta il contratto di fornitura nuovo con quello del 2024 e dimmi cosa cambia su penali e recesso.",
-  "Scrivi uno script che ogni mattina scarica gli ordini dal gestionale e aggiorna il CRM.",
-  "Prepara la lettera di richiamo per Mario Bianchi, CF BNCMRA80A01H501U, assente per malattia dal 3 al 9 novembre.",
+  "Da questo testo prendi numero, data, fornitore e totale e mettili in una tabella: «Fattura n. 318 del 02/12/2026, Bianchi Logistica Srl, imponibile 1.240 €, IVA 22%, totale 1.512,80 €».",
+  "Traduci in inglese per un cliente tedesco: «La spedizione partirà lunedì. Il collaudo dell'impianto è previsto entro fine mese».",
+  "Clausola vecchia: «Penale dell'1% per ogni settimana di ritardo, massimo 5%». Clausola nuova: «Penale del 2% per ogni settimana di ritardo, massimo 10%, recesso dopo 4 settimane». Cosa cambia per noi fornitori?",
+  "Scrivi uno script Python che ogni mattina scarica gli ordini da un file CSV e li carica in un foglio Google.",
+  "Prepara la lettera di richiamo per Mario Bianchi, CF BNCMRA80A01H501U, assente ingiustificato dal 3 al 9 novembre.",
 ];
 
 const dollari = (x) => x == null ? "n.d." : x < 0.01 ? `$${x.toFixed(5)}` : `$${x.toFixed(4)}`;
-const nomeCorto = (id) => (STATO?.prezzi?.[id]?.nome || id).replace(/^[^:]+:\s*/, "");
+const nomeCorto = (id) => (STATO?.prezzi?.[id]?.nome || id).replace(/^[^:]+:\s*/, "").replace(/\s\d{4}$/, "");
 
 async function json(url, corpo) {
   const r = await fetch(url, corpo ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) } : {});
@@ -27,9 +28,11 @@ function listino(id) {
 
 async function avvio() {
   STATO = await json("/api/stato");
-  $("classificatore").textContent = STATO.classificatore === "laya"
-    ? "Classificatore: Laya, in locale"
-    : "Classificatore: modello open via OpenRouter";
+  $("classificatore").textContent = {
+    laya: "Classificatore: Laya, in locale",
+    simplejev: "Classificatore: Simple Jev, open source",
+    llm: "Classificatore: Qwen4 35B via OpenRouter",
+  }[STATO.classificatore] || "";
   $("piede").textContent = `Prezzi letti da OpenRouter il ${STATO.prezzi_letti}. La tabella dei modelli sta in config.json.`;
   for (const e of ESEMPI) {
     const b = document.createElement("button");
@@ -80,11 +83,12 @@ let ULTIMA = null;
 function lato(dove, e) {
   $("chi-" + dove).textContent = nomeCorto(e.modello);
   $("quanto-" + dove).textContent = `${dollari(e.costo)} · ${e.token_uscita} token · ${e.secondi} s`;
-  $("risposta-" + dove).innerHTML = md(e.risposta);
+  $("risposta-" + dove).innerHTML = md(e.risposta || "(Il modello non ha restituito testo.)");
 }
 
 function mostraEsito(e) {
   lato("scelto", e);
+  $("lato-scelto").hidden = false;
   $("lato-confronto").hidden = true;
   $("affiancate").classList.remove("due");
   $("verdetto").innerHTML = "";
@@ -100,9 +104,11 @@ function mostraConfronto(e) {
   $("lato-confronto").hidden = false;
   $("affiancate").classList.add("due");
   const volte = ULTIMA.costo && e.costo ? e.costo / ULTIMA.costo : null;
-  $("verdetto").innerHTML = volte
-    ? `Stessa richiesta: <b>${dollari(ULTIMA.costo)}</b> contro ${dollari(e.costo)}. ${nomeCorto(STATO.confronto)} costa <b>${volte >= 10 ? Math.round(volte) : volte.toFixed(1)} volte</b> di più.`
-    : "";
+  const x = (v) => v >= 10 ? Math.round(v) : v.toFixed(1).replace(".", ",");
+  $("verdetto").innerHTML = !volte ? ""
+    : volte >= 1.05
+      ? `Stessa richiesta: <b>${dollari(ULTIMA.costo)}</b> contro ${dollari(e.costo)}. ${nomeCorto(STATO.confronto)} costa <b>${x(volte)} volte</b> di più.`
+      : `Stessa richiesta: ${dollari(ULTIMA.costo)} contro ${dollari(e.costo)}. Qui ${nomeCorto(ULTIMA.modello)} costa ${volte >= 0.95 ? "come" : x(1 / volte) + " volte più di"} ${nomeCorto(STATO.confronto)}.`;
   $("confronta").hidden = true;
 }
 
@@ -121,6 +127,9 @@ $("vai").onclick = async () => {
     ULTIMA.testo = testo;
     mostraEsito(ULTIMA);
   } catch (err) {
+    $("lato-scelto").hidden = true;
+    $("lato-confronto").hidden = true;
+    $("confronta").hidden = true;
     $("verdetto").textContent = err.message;
     $("esito").hidden = false;
   } finally {
@@ -137,6 +146,7 @@ $("confronta").onclick = async () => {
     mostraConfronto(e);
   } catch (err) {
     $("verdetto").textContent = err.message;
+    $("confronta").textContent = `Confronta con ${nomeCorto(STATO.confronto)}`;
   } finally {
     $("confronta").disabled = false;
   }

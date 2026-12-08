@@ -39,7 +39,18 @@ if os.environ.get("CLASSIFICATORE"):
     CONFIG["classificatore"]["tipo"] = os.environ["CLASSIFICATORE"]
 
 
-def openrouter(percorso, dati=None, timeout=120):
+def openrouter(percorso, dati=None, timeout=240, tentativi=3):
+    """Chiama OpenRouter. Su un 429 (limite temporaneo del fornitore) riprova dopo qualche secondo."""
+    for n in range(tentativi):
+        try:
+            return _openrouter(percorso, dati, timeout)
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or n == tentativi - 1:
+                raise
+            time.sleep(3 * (n + 1))
+
+
+def _openrouter(percorso, dati, timeout):
     req = urllib.request.Request(
         OPENROUTER + percorso,
         data=json.dumps(dati).encode() if dati is not None else None,
@@ -119,14 +130,49 @@ class ClassificatoreLLM:
         return prob, float(dati.get("dati_personali", 0)), {"rivedere": False}
 
 
+class ClassificatoreSimpleJev:
+    """Simple Jev (github.com/featherless-ai/simple-jev): un modello aperto letto come classificatore,
+    con le domande nello stesso formato di Jev. Le probabilita' vengono dai logit, nessun testo generato."""
+
+    nome = "simplejev"
+
+    def __init__(self, url, modello):
+        self.url, self.modello = url, modello
+
+    def decidi(self, testo):
+        corpo = {
+            "model": self.modello,
+            "state": testo,
+            "questions": {
+                "compito": {
+                    "type": "choice",
+                    "instructions": "Che tipo di lavoro chiede questa richiesta?",
+                    "criteria": {k: v["descrizione"] for k, v in CONFIG["compiti"].items()},
+                },
+                "dati_personali": {"type": "noul", "instructions": CONFIG["dati_personali"]["domanda"]},
+            },
+        }
+        req = urllib.request.Request(self.url, data=json.dumps(corpo).encode(),
+                                     headers={"Content-Type": "application/json", "User-Agent": "router-ai"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            a = json.loads(r.read())["answers"]
+        prob = {k: float(a["compito"]["probabilities"].get(k, 0)) for k in CONFIG["compiti"]}
+        return prob, float(a["dati_personali"]["noul"]), {"rivedere": False}
+
+
 class ClassificatoreLaya:
     """Laya in locale: una sola lettura della richiesta, probabilita' calibrate, nessun testo generato."""
 
     nome = "laya"
 
-    def __init__(self, modello):
-        import laya  # pip install laya
-        self.agente = laya.Agent(modello) if modello else laya.Agent()
+    def __init__(self, modello, revisione=None, sha256=None):
+        import laya  # pip install laya==0.5.13
+        opzioni = {"token": False}
+        if revisione:
+            opzioni["revision"] = revisione
+        if sha256:
+            opzioni["expected_sha256"] = {"model.safetensors": sha256}
+        self.agente = laya.Agent(modello, **opzioni)
         self.domande = {
             "compito": {
                 "type": "choice",
@@ -137,10 +183,12 @@ class ClassificatoreLaya:
         }
 
     def decidi(self, testo):
-        out = self.agente.predict(testo, self.domande)["answers"]
+        out = self.agente.system_one(testo, self.domande, min_confidence=0.5)["answers"]
         c = out["compito"]
-        prob = {k: float(c["probabilities"].get(k, 0)) for k in CONFIG["compiti"]}
-        extra = {"rivedere": c.get("route") == "review", "insieme": c.get("prediction_set")}
+        prob = {k: float((c.get("probabilities") or {}).get(k, 0)) for k in CONFIG["compiti"]}
+        if not any(prob.values()):
+            prob[c["choice"]] = 1.0
+        extra = {"rivedere": c.get("abstention") == "abstained"}
         return prob, float(out["dati_personali"]["noul"]), extra
 
 
@@ -152,8 +200,10 @@ def classificatore():
     with _blocco:
         if "c" not in _classificatore:
             cfg = CONFIG["classificatore"]
-            if cfg["tipo"] == "laya":
-                _classificatore["c"] = ClassificatoreLaya(cfg.get("laya_modello") or None)
+            if cfg["tipo"] == "simplejev":
+                _classificatore["c"] = ClassificatoreSimpleJev(cfg["simplejev_url"], cfg["simplejev_modello"])
+            elif cfg["tipo"] == "laya":
+                _classificatore["c"] = ClassificatoreLaya(cfg["laya_modello"], cfg.get("laya_revisione"), cfg.get("laya_sha256"))
             else:
                 _classificatore["c"] = ClassificatoreLLM(cfg["llm_modello"])
         return _classificatore["c"]
@@ -165,10 +215,21 @@ IBAN = re.compile(r"\b[A-Z]{2}\d{2}(?:\s?[A-Z0-9]{4}){3,7}(?:\s?[A-Z0-9]{1,4})?\
 
 
 def instrada(testo):
+    # Il controllo fisso gira prima di ogni chiamata: al classificatore codice fiscale e IBAN arrivano mascherati.
+    trovati = bool(CODICE_FISCALE.search(testo) or IBAN.search(testo))
+    mascherato = IBAN.sub("[IBAN]", CODICE_FISCALE.sub("[CODICE FISCALE]", testo))
     t0 = time.perf_counter()
     c = classificatore()
-    prob, dp, extra = c.decidi(testo)
-    if CODICE_FISCALE.search(testo) or IBAN.search(testo):
+    try:
+        prob, dp, extra = c.decidi(mascherato)
+    except Exception:
+        # Se Simple Jev o Laya non rispondono, decide il modello open via OpenRouter.
+        if c.nome == "llm":
+            raise
+        c = ClassificatoreLLM(CONFIG["classificatore"]["llm_modello"])
+        c.nome = "llm (ripiego)"
+        prob, dp, extra = c.decidi(mascherato)
+    if trovati:
         dp = max(dp, 0.99)
     ms = (time.perf_counter() - t0) * 1000
     compito = max(prob, key=prob.get)
@@ -177,7 +238,7 @@ def instrada(testo):
     frontiera = modello == CONFIG["confronto"]
     if dp >= CONFIG["dati_personali"]["soglia"] and not frontiera:
         modello = CONFIG["dati_personali"]["modello_europeo"]
-        motivo += ", con dati personali: resta su un modello europeo"
+        motivo += ", con dati personali: va al modello europeo"
     ragiona = CONFIG["compiti"][compito].get("ragionamento", True)
     if modello == CONFIG["dati_personali"]["modello_europeo"]:
         ragiona = CONFIG["dati_personali"].get("ragionamento", False)
@@ -196,11 +257,18 @@ def instrada(testo):
 
 def esegui(testo, modello, ragiona):
     """Manda la richiesta al modello. Per i compiti semplici il ragionamento e' spento: costa token e non serve."""
-    corpo = {"model": modello, "messages": [{"role": "user", "content": testo}], "max_tokens": 4000}
+    corpo = {"model": modello, "messages": [{"role": "user", "content": testo}], "max_tokens": 8000}
     if not ragiona:
         corpo["reasoning"] = {"enabled": False}
     t0 = time.perf_counter()
-    r = openrouter("/chat/completions", corpo)
+    try:
+        r = openrouter("/chat/completions", corpo)
+    except urllib.error.HTTPError as e:
+        # Alcuni modelli (GLM 5.3, Mistral Large 4) non accettano il ragionamento spento: si riprova al minimo.
+        if ragiona or e.code != 400 or "reason" not in e.read().decode().lower():
+            raise
+        corpo["reasoning"] = {"effort": "low"}
+        r = openrouter("/chat/completions", corpo)
     s = time.perf_counter() - t0
     u = r.get("usage", {})
     ti, to = u.get("prompt_tokens", 0), u.get("completion_tokens", 0)
